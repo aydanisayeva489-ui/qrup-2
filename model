@@ -1,0 +1,6 @@
+X, y = d[["mesafe_km", "say"]], d["catdirilma_gun"]
+Xt, Xs, yt, ys = train_test_split(X, y, test_size=0.25, random_state=42)
+m = LinearRegression().fit(Xt, yt); p = m.predict(Xs); baza = [yt.mean()] * len(ys)
+mae, r2, mae0, r20 = MAE(ys, p), r2_score(ys, p), MAE(ys, baza), r2_score(ys, baza)
+yuz = m.coef_[0] * 100; u = np.sort(d["mesafe_km"].unique()); i = np.diff(u).argmax(); g1, g2 = u[i], u[i + 1]
+p150 = m.predict(pd.DataFrame({"mesafe_km": [150], "say": [3]}))[0]
